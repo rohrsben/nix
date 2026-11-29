@@ -10,7 +10,6 @@
       localsend
       neovim
       niri
-      nix-index
       noctalia
       simples
       spotify
@@ -29,7 +28,7 @@
 
     homeManager = { config, ... }: {
       sops.secrets = {
-       ssh-gh-rohrsben.path = "${config.home.homeDirectory}/.ssh/gh-rohrsben";
+        ssh-gh-rohrsben.path = "${config.home.homeDirectory}/.ssh/gh-rohrsben";
       };
     };
 
