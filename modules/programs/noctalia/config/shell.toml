@@ -22,7 +22,15 @@ address = "Allston, MA"
 
 [weather]
 enabled = true
+unit = "imperial"
 
 [control_center]
 sidebar = "compact"
 hidden_tabs = ["power"]
+
+[control_center.media]
+show_visalizer = false
+
+[theme]
+source = "community"
+community_palette = "Everforest Alt"

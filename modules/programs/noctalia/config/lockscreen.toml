@@ -1,0 +1,52 @@
+[lockscreen]
+tint_intensity = 0.05
+wallpaper = "/home/error/xdg/pictures/backgrounds/primary-lock.png"
+
+[lockscreen_widgets]
+enabled = true
+schema_version = 2
+
+# === CLOCK ===
+[lockscreen_widgets.widget.clock_main]
+cx = 1280
+cy = 350
+box_height = 450
+box_width = 450
+output = "DP-3"
+type = "clock"
+
+[lockscreen_widgets.widget.clock_main.settings]
+background = false
+font_family = "JetBrains Mono"
+color = "#5f754ecc"
+shadow = false
+
+# === PRIMARY LOGIN BOX ===
+[lockscreen_widgets.widget."lockscreen-login-box@DP-3"]
+cx = 1280
+cy = 1150
+box_height = 128
+box_width = 400
+type = "login_box"
+output = "DP-3"
+
+[lockscreen_widgets.widget."lockscreen-login-box@DP-3".settings]
+layout = "regular"
+
+center_password_text = true
+show_caps_lock = true
+show_keyboard_layout = true
+show_session_buttons = true
+
+show_login_button = false
+show_media = false
+show_media_controls = false
+show_password_reveal = false
+show_unlock_hint = false
+show_weather = false
+
+# === SECONDARY LOGIN BOX ===
+[lockscreen_widgets.widget."lockscreen-login-box@DP-1"]
+enabled = false
+type = "login_box"
+output = "DP-1"
