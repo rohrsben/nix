@@ -131,8 +131,6 @@ layout {
 
 spawn-at-startup "runapp" "udiskie" "--tray"
 // spawn-at-startup "runapp" "wayland-pipewire-idle-inhibit" // TODO check if this is a problem on noctalia
-spawn-at-startup "noctalia"
-// TODO polkit
 
 prefer-no-csd
 screenshot-path "~/xdg/pictures/screenshot_%F_%T.png"
