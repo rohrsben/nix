@@ -50,8 +50,13 @@ output "DP-1" {
     scale 1
     transform "270"
     position x=2560 y=-745
+}
 
-    hot-corners { off; }
+gestures {
+    // overview has a keybind and is annoying to accidentally trigger
+    hot-corners {
+        off
+    }
 }
 
 binds {
