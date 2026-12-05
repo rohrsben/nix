@@ -12,7 +12,7 @@ match = "DP-3"
 position = "left"
 start = ["workspaces", "ws_tb", "taskbar"]
 center = ["clock"]
-end = ["tray", "tray_info", "network"]
+end = ["tray", "tray_info", "network", "mouse_bat"]
 
 
 [bar.default.monitor.portrait]
@@ -22,6 +22,11 @@ start = ["workspaces", "ws_tb", "taskbar"]
 center = ["clock"]
 end = ["media", "bongo"]
 
+
+[widget.mouse_bat]
+type = "tordex/stdout:bar"
+cmd = "cat /home/error/.scripts/outputs/mouseBat"
+show_glyph = false
 
 [widget.media]
 hide_when_no_media = true
@@ -51,4 +56,4 @@ length = 15
 
 
 [plugins]
-enabled = ["noctalia/bongocat"]
+enabled = ["noctalia/bongocat", "tordex/stdout"]
