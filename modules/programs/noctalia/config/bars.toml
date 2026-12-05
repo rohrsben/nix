@@ -12,7 +12,7 @@ match = "DP-3"
 position = "left"
 start = ["workspaces", "ws_tb", "taskbar"]
 center = ["clock"]
-end = ["tray", "tray_info", "network", "mouse_bat"]
+end = ["tray", "tray_info", "network", "mouse_bat", "volume"]
 
 
 [bar.default.monitor.portrait]
@@ -33,6 +33,10 @@ hide_when_no_media = true
 artist_first = true
 hide_album_art = true
 max_length = 550
+
+[widget.volume]
+device = "output"
+show_glyph = false
 
 [widget.network]
 show_label = false
