@@ -24,11 +24,7 @@
     };
     import-tree.url = "github:denful/import-tree";
     neovim-nightly.url = "github:nix-community/neovim-nightly-overlay";
-    nix-index-database = {
-      url = "github:nix-community/nix-index-database";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
     personal.url = "github:rohrsben/personal-nix";
     sops-nix = {
       url = "github:mic92/sops-nix";
