@@ -15,11 +15,6 @@
     
   };
 
-  # register machine+user entities
-  den.hosts.x86_64-linux.autherror = {
-    users.error = { };
-  };
-
   # defaults
   den.default = {
     includes = [
@@ -41,4 +36,6 @@
       classes = lib.mkDefault [ "homeManager" ];
     };
   };
+
+  den.reservedKeys = [ "settings" ];
 }
