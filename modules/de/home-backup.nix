@@ -17,16 +17,19 @@
           script = ''
             set -eu
 
-            backupsDir="/mnt/lts/backups/home"
-
             mkdir -p /tmp/homeBackup
             cd /tmp/homeBackup
+
+            fsUUID="c012ace9-006a-4086-9239-4137313eaa6c"
+
+            mkdir -p mnt
+            mount -U "$fsUUID" mnt
+            backupsDir="mnt/backups/home"
 
             name="daily-$(date +"%y.%m.%d")"
 
             btrfs subvolume snapshot -r /home "$name"
             btrfs send "$name" | btrfs receive "$backupsDir"
-            btrfs subvolume delete "$name"
 
             cd "$backupsDir"
 
@@ -50,15 +53,9 @@
               fi
             done
 
-            while [ "$(ls | rg -c monthly)" -gt 3 ]; do
-              current="$(ls | rg monthly | sort | head -n 1)"
-              asYearly="yearly-''${current: 8:2}"
-              if test -d "$asYearly"; then
-                btrfs subvolume delete "$current"
-              else
-                mv "$current" "$asYearly"
-              fi
-            done
+            cd /tmp/homeBackup
+            umount mnt
+            btrfs subvolume delete "$name"
           '';
           serviceConfig = {
             Type = "oneshot";
