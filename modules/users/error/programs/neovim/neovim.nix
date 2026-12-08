@@ -1,8 +1,6 @@
-{ inputs, ... }: {
-  flake-file.inputs.neovim-nightly.url = "github:nix-community/neovim-nightly-overlay";
-
+{
   den.aspects.error.programs.neovim = {
-    homeManager = { host, pkgs, lib, ... }:
+    homeManager = { pkgs, lib, ... }:
       let
         ts-parsers = pkgs.symlinkJoin {
           name = "ts-parsers";
@@ -13,8 +11,6 @@
 
         programs.neovim = {
           enable = true;
-          package = inputs.neovim-nightly.packages.${host.system}.default;
-
           viAlias = true;
           vimAlias = true;
           defaultEditor = true;
