@@ -8,15 +8,8 @@
       # user-specific programs
       error.programs._
 
-      # de
-      duckypad
-      everforest
-      home-backup
-      idle-inhibit
-      mousebat
-      scripts
-      tailscale
-      xdg
+      # misc
+      error.misc._
     ];
 
     homeManager = { config, ... }: {
@@ -30,7 +23,7 @@
       shell = pkgs.fish;
       uid = 1000;
       hashedPasswordFile = config.sops.secrets.pass-error.path;
-      extraGroups = [ "dialout" "keys" "wheel" "libvirtd" ];
+      extraGroups = [ "dialout" "keys" "wheel" "libvirtd" "plugdev" ];
     };
 
     nixos = {
@@ -44,6 +37,9 @@
       sops.secrets = {
          pass-error.neededForUsers = true;
       };
+
+      # for duckypad
+      users.groups.plugdev = { };
     };
   };
 }

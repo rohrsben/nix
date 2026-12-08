@@ -1,4 +1,11 @@
-{
+{ inputs, ... }: {
+  flake-file.inputs = {
+    duckytalk = {
+      url = "github:rohrsben/duckytalk";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+  };
+
   den.aspects.error.programs.simples = {
     homeManager = { host, pkgs, ...}: {
       programs = {
@@ -36,6 +43,7 @@
         xdg-utils
         devenv
         helix
+        inputs.duckytalk.packages.${host.system}.duckytalk
 
         # graphical
         anki-bin
@@ -45,6 +53,7 @@
         mpv
         pavucontrol
         telegram-desktop
+        _1password-gui
 
         # supporting / desktop environment
         feh
