@@ -17,13 +17,16 @@
           script = ''
             set -eu
 
+            echo "Starting"
             outputs="/tmp/script-outputs"
 
             mkdir -p "$outputs"
 
             output=$(solaar show G502 | rg --trim --max-count=1 Battery | cut -c 10-11)
             if [ ! -z "$output" ]; then
+              echo "Output = $output"
               echo "$output" > "$outputs/mouseBat"
+              echo "Wrote to file"
             fi
           '';
           serviceConfig = {
