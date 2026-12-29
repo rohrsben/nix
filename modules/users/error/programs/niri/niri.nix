@@ -1,7 +1,8 @@
 {
   den.aspects.error.programs.niri = {
-    nixos = {
+    nixos = { lib, ... }: {
       programs.niri.enable = true;
+      services.displayManager.defaultSession = lib.mkForce "niri";
     };
 
     homeManager = { pkgs, ... }: {
