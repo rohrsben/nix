@@ -19,7 +19,6 @@
     };
 
     user = { pkgs, config, ... }: {
-      isNormalUser = true;
       shell = pkgs.fish;
       uid = 1000;
       hashedPasswordFile = config.sops.secrets.pass-error.path;
