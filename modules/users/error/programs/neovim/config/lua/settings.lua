@@ -78,7 +78,7 @@ vim.diagnostic.config({
 
 
 local function map(mode, lhs, rhs, opts)
-    local options = { noremap = true, silent = true }
+    local options = { silent = true }
     if opts then
         options = vim.tbl_extend('force', options, opts)
     end
@@ -95,12 +95,8 @@ map('n', 'C', '"_C')
 map('x', 'p', '"_dP')
 
 -- commenting
-map('n', '<Ctrl-/>', 'gcc')
-map('v', '<Ctrl-/>', 'gc')
-
--- don't deselect on indentations
-map('x', '<', '<gv')
-map('x', '>', '>gv')
+map('n', '<C-/>', 'gcc', {remap = true})
+map('v', '<C-/>', 'gc', {remap = true})
 
 -- j and k operate on visible lines
 map({'n', 'x'}, 'j', [[v:count == 0 ? 'gj' : 'j']], { expr = true })
