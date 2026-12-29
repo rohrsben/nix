@@ -34,7 +34,6 @@ vim.pack.add {
     gh('gennaro-tedesco/nvim-peekup'),
     gh('HiPhish/rainbow-delimiters.nvim'),
     gh('folke/snacks.nvim'),
-    gh('abecodes/tabout.nvim'),
     gh('rachartier/tiny-inline-diagnostic.nvim'),
     gh('nvim-treesitter/nvim-treesitter'),
     gh('sindrets/winshift.nvim'),
