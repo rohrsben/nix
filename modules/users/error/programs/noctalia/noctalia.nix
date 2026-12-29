@@ -4,6 +4,7 @@
       programs.noctalia = {
         enable = true;
         systemd.enable = true;
+        systemd.target = "niri.service";
         recommendedServices.enable = false;
       };
     };
