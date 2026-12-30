@@ -55,7 +55,7 @@ end
 
 
 local files_picker = function ()
-    local show_hidden = true
+    local show_hidden = false
     local show_sym = true
 
     local function get_items()
