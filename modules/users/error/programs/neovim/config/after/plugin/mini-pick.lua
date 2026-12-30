@@ -52,17 +52,61 @@ local show_dimmed_dir = function(buf_id, items_to_show, query)
     end
 end
 
+
+
 local files_picker = function ()
-    local show_hidden = false
+    local show_hidden = true
     local show_sym = true
 
     local function get_items()
         local cmd = { 'rg', '--files', '--color=never' }
         if show_hidden then table.insert(cmd, '--hidden') end
         if show_sym then table.insert(cmd, '--follow') end
+        local paths = vim.fn.systemlist(cmd)
 
-        local result = vim.fn.systemlist(cmd)
-        table.sort(result)
+        local max_path_length = 25
+
+        local result = {}
+        for _, path in ipairs(paths) do
+            local parts = {}
+
+            for part in path:gmatch("[^/]+") do
+                table.insert(parts, part)
+            end
+
+            local function dir_length()
+                local length = 0
+
+                for i = 1, #parts - 1 do
+                    length = length + #parts[i]
+                end
+
+                return length + math.max(0, #parts - 2)
+            end
+
+            for i = 1, #parts - 2 do
+                if dir_length() <= max_path_length then
+                    break
+                end
+
+                if #parts[i] > 1 then
+                    parts[i] = parts[i]:sub(1, 1)
+                end
+            end
+
+            local text = table.concat(parts, "/")
+            text = text:gsub("/([^/]*)$", "/ %1")
+
+            table.insert(result, {
+                path = path,
+                text = text
+            })
+        end
+
+        -- Sort by original path.
+        table.sort(result, function(a, b)
+            return a.path < b.path
+        end)
 
         return result
     end
