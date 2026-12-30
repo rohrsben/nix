@@ -16,7 +16,6 @@
       home.packages = with pkgs; [
         # tui
         btop
-        lazygit
         tdf
         zellij
 
