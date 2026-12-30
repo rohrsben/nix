@@ -53,7 +53,7 @@ local show_dimmed_dir = function(buf_id, items_to_show, query)
 end
 
 local files_picker = function ()
-    local show_hidden = true
+    local show_hidden = false
     local show_sym = true
 
     local function get_items()
