@@ -22,7 +22,7 @@ vim.api.nvim_create_autocmd('PackChanged', {
 vim.pack.add {
     gh('XXiaoA/atone.nvim'),
     {
-        src = 'https://github.com/saghen/blink.cmp',
+        src = gh('saghen/blink.cmp'),
         version = 'v1.10.2'
     },
     gh('sainnhe/everforest'),
@@ -30,10 +30,8 @@ vim.pack.add {
     gh('chrisgrieser/nvim-lsp-endhints'),
     gh('MagicDuck/grug-far.nvim'),
     gh('nvim-mini/mini.nvim'),
-    gh('karb94/neoscroll.nvim'),
     gh('gennaro-tedesco/nvim-peekup'),
     gh('HiPhish/rainbow-delimiters.nvim'),
-    gh('folke/snacks.nvim'),
     gh('rachartier/tiny-inline-diagnostic.nvim'),
     gh('nvim-treesitter/nvim-treesitter'),
     gh('sindrets/winshift.nvim'),
