@@ -176,12 +176,6 @@ autocmd('LspAttach', {
             vim.keymap.set(mode, lhs, rhs, options)
         end
 
-        map_lsp('n', '<leader>lpr', function() Snacks.picker.lsp_references() end, {desc = 'Show LSP references'})
-        map_lsp('n', '<leader>lpd', function() Snacks.picker.lsp_definitions() end, {desc = 'Show LSP definitions'})
-        map_lsp('n', '<leader>lpi', function() Snacks.picker.lsp_implementations() end, {desc = 'Show LSP implementations'})
-        map_lsp('n', '<leader>lpt', function() Snacks.picker.lsp_type_definitions() end, {desc = 'Show LSP type definitions'})
-        map_lsp('n', '<leader>lpD', function() Snacks.picker.diagnostics_buffer() end, {desc = 'Show buffer diagnostics'})
-
         map_lsp('n',        '<leader>lr', vim.lsp.buf.rename,        {desc = 'LSP Rename'})
         map_lsp({'n', 'v'}, '<leader>la', vim.lsp.buf.code_action,   {desc = 'LSP Code Action'})
         map_lsp('n',        '<leader>lD', vim.diagnostic.open_float, {desc = 'LSP Line Diagnostics'})
