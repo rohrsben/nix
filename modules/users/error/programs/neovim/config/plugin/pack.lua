@@ -34,6 +34,7 @@ vim.pack.add {
     gh('rachartier/tiny-inline-diagnostic.nvim'),
     gh('nvim-treesitter/nvim-treesitter'),
     gh('sindrets/winshift.nvim'),
+    gh('mfussenegger/nvim-dap'),
     {
         src = gh('igorlfs/nvim-dap-view'),
         version = vim.version.range('1.*'),
