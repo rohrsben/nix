@@ -38,6 +38,7 @@ vim.pack.add {
         src = gh('igorlfs/nvim-dap-view'),
         version = vim.version.range('1.*'),
     },
+    gh('mrcjbk/rustaceanvim'),
 
     -- TODO disabling until https://github.com/HiPhish/rainbow-delimiters.nvim/pull/229
     -- gh('HiPhish/rainbow-delimiters.nvim'),
