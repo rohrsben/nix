@@ -34,6 +34,10 @@ vim.pack.add {
     gh('rachartier/tiny-inline-diagnostic.nvim'),
     gh('nvim-treesitter/nvim-treesitter'),
     gh('sindrets/winshift.nvim'),
+    {
+        src = gh('igorlfs/nvim-dap-view'),
+        version = vim.version.range('1.*'),
+    },
 
     -- TODO disabling until https://github.com/HiPhish/rainbow-delimiters.nvim/pull/229
     -- gh('HiPhish/rainbow-delimiters.nvim'),
