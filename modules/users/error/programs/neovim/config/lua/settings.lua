@@ -212,6 +212,5 @@ vim.lsp.enable {
     'lua_ls',
     'nixd',
     'pyright',
-    'rust_analyzer',
     'tinymist',
 }
