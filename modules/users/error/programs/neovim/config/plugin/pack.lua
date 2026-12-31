@@ -31,8 +31,14 @@ vim.pack.add {
     gh('MagicDuck/grug-far.nvim'),
     gh('nvim-mini/mini.nvim'),
     gh('gennaro-tedesco/nvim-peekup'),
-    gh('HiPhish/rainbow-delimiters.nvim'),
     gh('rachartier/tiny-inline-diagnostic.nvim'),
     gh('nvim-treesitter/nvim-treesitter'),
     gh('sindrets/winshift.nvim'),
+
+    -- TODO disabling until https://github.com/HiPhish/rainbow-delimiters.nvim/pull/229
+    -- gh('HiPhish/rainbow-delimiters.nvim'),
+    {
+        src = gh('cxwc/rainbow-delimiters.nvim'),
+        version = 'fix-vim-query-v2-grammar',
+    }
 }
