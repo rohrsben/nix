@@ -201,7 +201,7 @@ autocmd('LspAttach', {
 autocmd('TextYankPost', {
     pattern = '*',
     callback = function ()
-        vim.hl.on_yank { higroup = 'CurSearch', timeout = 300 }
+        vim.hl.hl_op { higroup = 'CurSearch', timeout = 300 }
     end
 })
 
