@@ -183,8 +183,7 @@ function Inactive()
 end
 
 local disabled_fts = {
-    ["snacks_picker_input"] = 1,
-    ["snacks_picker_list"] = 1,
+    ["minifiles"] = 1,
 }
 
 vim.api.nvim_create_autocmd({ 'WinEnter', 'BufEnter' }, {
